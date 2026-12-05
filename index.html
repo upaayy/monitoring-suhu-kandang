@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -434,13 +433,17 @@ canvas {
     </div>
   </div>
 
-  <div class="section-title">Kondisi saat ini
-    <div class="section-subtitle">Ringkasan dari pengukuran terakhir yang diterima.</div>
+  <div class="section-title">
+    Kondisi saat ini
+    <div class="section-subtitle">
+      Ringkasan dari pengukuran terakhir yang diterima.
+    </div>
   </div>
 
   <section class="grid">
     <div class="card temp-card" id="tempCard">
-      <div class="card-label">🌡️ Suhu kandang
+      <div class="card-label">
+        🌡️ Suhu kandang
         <span class="term">Temperatur udara yang dibaca sensor DHT22.</span>
       </div>
       <div class="temp-value" id="tempValue">-- <span>°C</span></div>
@@ -458,100 +461,122 @@ canvas {
     </div>
 
     <div class="card metric-card">
-      <div class="card-label">💧 Kelembapan
+      <div class="card-label">
+        💧 Kelembapan
         <span class="term">Banyaknya uap air di udara, dalam persen.</span>
       </div>
-      <div class="metric-value" id="humidityValue">-- <span class="metric-unit">%</span></div>
+      <div class="metric-value" id="humidityValue">
+        -- <span class="metric-unit">%</span>
+      </div>
       <div class="small">Pembacaan sensor DHT22</div>
       <div class="mini-bar"><div id="humidityBar"></div></div>
     </div>
 
     <div class="card metric-card">
-      <div class="card-label">🔥 Daya kendali pemanas
+      <div class="card-label">
+        🔥 Daya kendali pemanas
         <span class="term">PWM mengatur daya pemanas melalui sinyal pulsa.</span>
       </div>
-      <div class="metric-value" id="pwmValue">-- <span class="metric-unit">/ 255</span></div>
+      <div class="metric-value" id="pwmValue">
+        -- <span class="metric-unit">/ 255</span>
+      </div>
       <div class="small" id="pwmPercent">Nilai kendali aktual</div>
       <div class="mini-bar"><div id="pwmBar"></div></div>
     </div>
 
     <div class="card metric-card">
-      <div class="card-label">🎯 Target kendali
+      <div class="card-label">
+        🎯 Target kendali
         <span class="term">Nilai PWM yang diminta oleh program kontrol.</span>
       </div>
-      <div class="metric-value" id="targetValue">-- <span class="metric-unit">/ 255</span></div>
+      <div class="metric-value" id="targetValue">
+        -- <span class="metric-unit">/ 255</span>
+      </div>
       <div class="small">Nilai tujuan pengaturan pemanas</div>
       <div class="mini-bar"><div id="targetBar"></div></div>
     </div>
 
     <div class="card status-card">
-      <div class="card-label">📊 Status suhu
-        <span class="term">Keterangan kondisi berdasarkan program ESP32.</span>
+      <div class="card-label">📊 Status suhu</div>
+      <div class="status-pill warn" id="statusPill">● Menunggu data</div>
+      <div class="small" id="statusExplanation">
+        Status suhu akan ditampilkan setelah data diterima.
       </div>
-      <div class="status-pill" id="statusPill">● Menunggu data</div>
-      <div class="small" id="statusExplanation">Belum ada pengukuran yang diterima.</div>
     </div>
 
     <div class="card status-card">
-      <div class="card-label">💡 Status pemanas
-        <span class="term">Menunjukkan apakah pemanas diizinkan aktif.</span>
+      <div class="card-label">🔥 Status pemanas</div>
+      <div class="status-pill warn" id="heaterPill">● Menunggu data</div>
+      <div class="small" id="heaterExplanation">
+        Status izin pemanas akan ditampilkan setelah data diterima.
       </div>
-      <div class="status-pill" id="heaterPill">● Menunggu data</div>
-      <div class="small" id="heaterExplanation">Menunggu informasi dari ESP32.</div>
     </div>
 
     <div class="card status-card">
-      <div class="card-label">🧪 Status sensor
-        <span class="term">Menunjukkan apakah pembacaan sensor dinyatakan normal.</span>
+      <div class="card-label">🔌 Status sensor</div>
+      <div class="status-pill warn" id="sensorPill">● Menunggu data</div>
+      <div class="small" id="sensorExplanation">
+        Kondisi sensor akan ditampilkan setelah data diterima.
       </div>
-      <div class="status-pill" id="sensorPill">● Menunggu data</div>
-      <div class="small" id="sensorExplanation">Menunggu informasi dari ESP32.</div>
     </div>
 
     <div class="card chart-card">
       <div class="chart-head">
         <div>
-          <h3>Riwayat suhu</h3>
-          <p>Perubahan temperatur dari waktu ke waktu.</p>
+          <h3>Grafik perubahan suhu</h3>
+          <p>Riwayat pengukuran dari ThingSpeak.</p>
         </div>
         <div class="legend"><span></span>Suhu (°C)</div>
       </div>
       <canvas id="tempChart"></canvas>
       <div class="chart-note">
-        Grafik menampilkan hingga 20 catatan terakhir dari ThingSpeak.
-        Waktu mengikuti zona waktu perangkat yang membuka dashboard.
+        Grafik menampilkan hingga 20 data terbaru yang tersedia pada channel.
       </div>
     </div>
 
     <div class="card chart-card">
       <div class="chart-head">
         <div>
-          <h3>Riwayat kelembapan</h3>
-          <p>Perubahan kelembapan udara dari waktu ke waktu.</p>
+          <h3>Grafik kelembapan</h3>
+          <p>Perubahan kelembapan berdasarkan pembacaan DHT22.</p>
         </div>
-        <div class="legend"><span style="background:#4285e8"></span>Kelembapan (%)</div>
+        <div class="legend">
+          <span style="background:#4285e8"></span>Kelembapan (%)
+        </div>
       </div>
       <canvas id="humidityChart"></canvas>
       <div class="chart-note">
-        Data historis membantu melihat perubahan lingkungan,
-        bukan merupakan prediksi kondisi berikutnya.
+        Grafik diperbarui otomatis ketika data baru tersedia.
       </div>
     </div>
 
     <div class="card info-card">
-      <div class="section-title" style="margin-top:0">Panduan membaca dashboard</div>
+      <div class="section-title" style="margin-top:0">
+        Informasi sistem
+      </div>
       <div class="info-grid">
         <div class="info-item">
-          <strong>🌡️ Suhu target</strong>
-          <p>Rentang acuan proyek adalah 37,5–38,0 °C. Warna hijau menunjukkan status target dari ESP32; warna merah menandakan kondisi perlu diperiksa.</p>
+          <strong>🌡️ Sensor DHT22</strong>
+          <p>
+            Sensor mengukur suhu dan kelembapan udara. Data sensor dikirim
+            oleh ESP32 ke ThingSpeak untuk ditampilkan pada dashboard.
+          </p>
         </div>
         <div class="info-item">
-          <strong>🔥 PWM aktual dan target</strong>
-          <p>Nilai aktual adalah keluaran kendali yang sedang diterapkan. Nilai target adalah keluaran yang dituju program. Angka 255 merupakan skala penuh 8-bit, bukan persentase suhu.</p>
+          <strong>⚙️ Kendali PWM</strong>
+          <p>
+            PWM aktual adalah keluaran kendali yang sedang diterapkan.
+            Nilai target adalah keluaran yang dituju program. Angka 255
+            merupakan skala penuh 8-bit, bukan persentase suhu.
+          </p>
         </div>
         <div class="info-item">
           <strong>☁️ Data cloud</strong>
-          <p>Cloud berarti penyimpanan melalui internet. Dashboard ini membaca data ThingSpeak; pengaturan pemanas tetap dijalankan secara lokal oleh ESP32.</p>
+          <p>
+            Cloud berarti penyimpanan melalui internet. Dashboard ini
+            membaca data ThingSpeak; pengaturan pemanas tetap dijalankan
+            secara lokal oleh ESP32.
+          </p>
         </div>
       </div>
     </div>
@@ -563,11 +588,12 @@ canvas {
 <footer class="footer">
   <strong>Monitoring dan Pengendalian Suhu Kandang Ayam</strong><br>
   ESP32 · DHT22 · ThingSpeak · GitHub Pages<br>
-  Data diperbarui otomatis setiap 20 detik.
+  Dashboard mencoba mengambil data baru setiap 20 detik.
 </footer>
 
 <script>
 const CHANNEL_ID = "3610852";
+
 const API_URL =
   `https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds.json?results=20`;
 
@@ -576,13 +602,18 @@ let humidityHistory = [];
 let loading = false;
 
 function getNumber(value) {
-  if (value === null || value === undefined || value === "") return null;
+  if (value === null || value === undefined || value === "") {
+    return null;
+  }
+
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
 }
 
 function fmt(value, digits = 1) {
-  return value === null ? "--" : value.toFixed(digits).replace(".", ",");
+  return value === null
+    ? "--"
+    : value.toFixed(digits).replace(".", ",");
 }
 
 function put(id, value) {
@@ -597,7 +628,11 @@ function setPill(id, text, type = "") {
 
 function setBar(id, value, max = 255) {
   const el = document.getElementById(id);
-  const pct = value === null ? 0 : Math.max(0, Math.min(100, value / max * 100));
+
+  const pct = value === null
+    ? 0
+    : Math.max(0, Math.min(100, value / max * 100));
+
   el.style.width = pct + "%";
 }
 
@@ -622,6 +657,7 @@ function drawChart(id, history, color, unit) {
   canvas.height = Math.round(height * ratio);
 
   const ctx = canvas.getContext("2d");
+
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, width, height);
 
@@ -634,7 +670,11 @@ function drawChart(id, history, color, unit) {
     return;
   }
 
-  const left = 43, right = 12, top = 17, bottom = 30;
+  const left = 43;
+  const right = 12;
+  const top = 17;
+  const bottom = 30;
+
   const plotW = width - left - right;
   const plotH = height - top - bottom;
 
@@ -659,10 +699,12 @@ function drawChart(id, history, color, unit) {
   for (let i = 0; i <= 4; i++) {
     const y = top + plotH * i / 4;
     const v = max - (max - min) * i / 4;
+
     ctx.beginPath();
     ctx.moveTo(left, y);
     ctx.lineTo(width - right, y);
     ctx.stroke();
+
     ctx.fillText(v.toFixed(1), left - 7, y + 4);
   }
 
@@ -670,7 +712,8 @@ function drawChart(id, history, color, unit) {
   ctx.fillText(unit, 4, 11);
 
   const pts = data.map((p, i) => ({
-    x: data.length === 1 ? left + plotW / 2
+    x: data.length === 1
+      ? left + plotW / 2
       : left + plotW * i / (data.length - 1),
     y: top + plotH * (max - p.value) / (max - min),
     time: p.time
@@ -683,8 +726,11 @@ function drawChart(id, history, color, unit) {
   ctx.beginPath();
 
   pts.forEach((p, i) => {
-    if (i === 0) ctx.moveTo(p.x, p.y);
-    else ctx.lineTo(p.x, p.y);
+    if (i === 0) {
+      ctx.moveTo(p.x, p.y);
+    } else {
+      ctx.lineTo(p.x, p.y);
+    }
   });
 
   ctx.stroke();
@@ -700,6 +746,7 @@ function drawChart(id, history, color, unit) {
   ctx.font = "10px Segoe UI, Arial";
   ctx.textAlign = "left";
   ctx.fillText(pts[0].time, left, height - 7);
+
   ctx.textAlign = "right";
   ctx.fillText(pts[pts.length - 1].time, width - right, height - 7);
 }
@@ -711,29 +758,51 @@ function updateCharts() {
 
 function formatTime(value, includeDate = false) {
   if (!value) return "--";
+
   const date = new Date(value);
+
   if (Number.isNaN(date.getTime())) return "--";
 
-  return date.toLocaleString("id-ID", includeDate
-    ? { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }
-    : { hour: "2-digit", minute: "2-digit" }
+  return date.toLocaleString(
+    "id-ID",
+    includeDate
+      ? {
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        }
+      : {
+          hour: "2-digit",
+          minute: "2-digit"
+        }
   );
 }
 
 async function loadData() {
   if (loading) return;
+
   loading = true;
 
   const btn = document.getElementById("refreshBtn");
   btn.disabled = true;
   btn.textContent = "Memuat...";
+
   document.getElementById("errorBox").style.display = "none";
 
   try {
-    const response = await fetch(API_URL, { cache: "no-store" });
-    if (!response.ok) throw new Error("Permintaan data gagal (HTTP " + response.status + ").");
+    const response = await fetch(API_URL, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error(
+        "Permintaan data gagal (HTTP " + response.status + ")."
+      );
+    }
 
     const result = await response.json();
+
     if (!result.feeds || !result.feeds.length) {
       throw new Error("Channel belum memiliki data pengukuran.");
     }
@@ -759,21 +828,37 @@ async function loadData() {
     const heater = getNumber(latest.field6);
     const sensor = getNumber(latest.field7);
 
-    put("tempValue", temp === null ? "-- °C" : fmt(temp, 2) + " °C");
-    put("humidityValue", humidity === null ? "-- %" : fmt(humidity, 1) + " %");
-    put("pwmValue", pwm === null ? "-- / 255" : Math.round(pwm) + " / 255");
-    put("targetValue", target === null ? "-- / 255" : Math.round(target) + " / 255");
+    put(
+      "tempValue",
+      temp === null ? "-- °C" : fmt(temp, 2) + " °C"
+    );
 
-    put("pwmPercent", pwm === null
-      ? "Belum tersedia"
-      : fmt(pwm / 255 * 100, 1) + "% dari skala keluaran 0–255"
+    put(
+      "humidityValue",
+      humidity === null ? "-- %" : fmt(humidity, 1) + " %"
+    );
+
+    put(
+      "pwmValue",
+      pwm === null ? "-- / 255" : Math.round(pwm) + " / 255"
+    );
+
+    put(
+      "targetValue",
+      target === null ? "-- / 255" : Math.round(target) + " / 255"
+    );
+
+    put(
+      "pwmPercent",
+      pwm === null
+        ? "Belum tersedia"
+        : fmt(pwm / 255 * 100, 1) + "% dari skala keluaran 0–255"
     );
 
     setBar("humidityBar", humidity, 100);
     setBar("pwmBar", pwm, 255);
     setBar("targetBar", target, 255);
 
-    const pill = document.getElementById("tempPill");
     const tempCard = document.getElementById("tempCard");
 
     if (tempCode === null) {
@@ -792,66 +877,117 @@ async function loadData() {
       setPill("tempPill", "● " + statusName(tempCode), "warn");
     }
 
-    put("statusExplanation",
-      tempCode === 0 ? "Suhu berada di bawah rentang target."
-      : tempCode === 1 ? "ESP32 melaporkan suhu berada pada status target."
-      : tempCode === 2 ? "Suhu berada di atas rentang target."
-      : tempCode === 3 ? "Periksa sensor dan sambungan kabel."
-      : "Kode status suhu belum tersedia atau tidak dikenali."
+    setPill(
+      "statusPill",
+      tempCode === null
+        ? "● Status belum tersedia"
+        : "● " + statusName(tempCode),
+      tempCode === 0 || tempCode === 2 || tempCode === 3
+        ? "bad"
+        : tempCode === 1
+          ? ""
+          : "warn"
+    );
+
+    put(
+      "statusExplanation",
+      tempCode === 0
+        ? "Suhu berada di bawah rentang target."
+        : tempCode === 1
+          ? "ESP32 melaporkan suhu berada pada status target."
+          : tempCode === 2
+            ? "Suhu berada di atas rentang target."
+            : tempCode === 3
+              ? "Periksa sensor dan sambungan kabel."
+              : "Kode status suhu belum tersedia atau tidak dikenali."
     );
 
     if (heater === 1) {
-      setPill("heaterPill", "● Pemanas aktif", "");
-      put("heaterExplanation", "Program mengizinkan pemanas bekerja.");
+      setPill("heaterPill", "● Pemanas diizinkan", "");
+      put(
+        "heaterExplanation",
+        "Program mengizinkan pemanas bekerja; PWM aktual menunjukkan daya kendali yang sedang diterapkan."
+      );
     } else if (heater === 0) {
-      setPill("heaterPill", "● Pemanas nonaktif", "warn");
-      put("heaterExplanation", "Program tidak mengizinkan pemanas bekerja.");
+      setPill("heaterPill", "● Pemanas tidak diizinkan", "warn");
+      put(
+        "heaterExplanation",
+        "Kontrol ESP32 sedang melarang pemanas bekerja."
+      );
     } else {
       setPill("heaterPill", "● Belum diketahui", "warn");
-      put("heaterExplanation", "Data status pemanas belum tersedia.");
+      put(
+        "heaterExplanation",
+        "Data status pemanas belum tersedia."
+      );
     }
 
     if (sensor === 1) {
       setPill("sensorPill", "● Sensor normal", "");
-      put("sensorExplanation", "ESP32 melaporkan pembacaan sensor normal.");
+      put(
+        "sensorExplanation",
+        "ESP32 melaporkan pembacaan sensor normal."
+      );
     } else if (sensor === 0) {
       setPill("sensorPill", "● Sensor error", "bad");
-      put("sensorExplanation", "Periksa sensor dan koneksi kabelnya.");
+      put(
+        "sensorExplanation",
+        "Periksa sensor dan koneksi kabelnya."
+      );
     } else {
       setPill("sensorPill", "● Belum diketahui", "warn");
-      put("sensorExplanation", "Data status sensor belum tersedia.");
+      put(
+        "sensorExplanation",
+        "Data status sensor belum tersedia."
+      );
     }
 
     put("sensorTime", formatTime(latest.created_at));
 
-    const isProblem = tempCode === 0 || tempCode === 2 ||
-      tempCode === 3 || sensor === 0;
+    const isProblem =
+      tempCode === 0 ||
+      tempCode === 2 ||
+      tempCode === 3 ||
+      sensor === 0;
 
     document.getElementById("connectionDot").className =
       "dot " + (isProblem ? "bad" : "ok");
 
-    put("connectionTitle", isProblem
-      ? "Data diterima · Kondisi perlu diperiksa"
-      : "Data berhasil diterima"
+    put(
+      "connectionTitle",
+      isProblem
+        ? "Data diterima · Kondisi perlu diperiksa"
+        : "Data berhasil diterima"
     );
 
-    put("connectionDesc",
+    put(
+      "connectionDesc",
       "Data terakhir dari ThingSpeak: " +
-      (latest.created_at ? formatTime(latest.created_at, true) : "--")
+      (latest.created_at
+        ? formatTime(latest.created_at, true)
+        : "--")
     );
 
-    put("cloud", "Data cloud berhasil dibaca");
     updateCharts();
 
   } catch (err) {
     document.getElementById("connectionDot").className = "dot bad";
+
     put("connectionTitle", "Data belum berhasil dimuat");
-    put("connectionDesc", "Periksa koneksi internet dan pengaturan channel publik.");
+
+    put(
+      "connectionDesc",
+      "Periksa koneksi internet dan pengaturan channel publik."
+    );
 
     const box = document.getElementById("errorBox");
-    box.textContent = "Keterangan: " + err.message +
+
+    box.textContent =
+      "Keterangan: " + err.message +
       " Pastikan data sudah masuk ke ThingSpeak dan channel dapat dibaca secara publik.";
+
     box.style.display = "block";
+
   } finally {
     loading = false;
     btn.disabled = false;
@@ -865,8 +1001,10 @@ function updateClock() {
 
 updateClock();
 setInterval(updateClock, 1000);
+
 loadData();
 setInterval(loadData, 20000);
+
 window.addEventListener("resize", updateCharts);
 </script>
 </body>
