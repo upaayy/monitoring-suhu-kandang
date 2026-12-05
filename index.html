@@ -20,98 +20,187 @@
   --muted:#75837b;
   --border:#e4ebe6;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-  font:14px "Segoe UI",Arial,sans-serif}
-button{font:inherit}
-.header{background:linear-gradient(120deg,#105638,#198451);
-  color:white;padding:25px max(20px,calc((100% - 1180px)/2))}
-.header-inner{display:flex;justify-content:space-between;align-items:center;
-  gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:13px}
-.logo{width:49px;height:49px;display:grid;place-items:center;
-  background:#ffffff20;border:1px solid #ffffff35;border-radius:15px;font-size:25px}
-.brand h1{font-size:clamp(20px,3vw,27px);margin:0 0 5px}
-.brand p{margin:0;color:#d7f1e1;font-size:13px}
-.header-tag{padding:9px 13px;border-radius:30px;background:#ffffff17;
-  border:1px solid #ffffff35;font-size:12px}
-.container{width:min(1180px,94%);margin:25px auto 35px}
-.welcome{display:flex;align-items:center;justify-content:space-between;
-  gap:15px;flex-wrap:wrap;margin-bottom:20px}
-.welcome h2{margin:0 0 5px;font-size:21px}
-.welcome p{margin:0;color:var(--muted);line-height:1.6}
-.refresh{border:0;border-radius:10px;background:var(--green);color:white;
-  padding:11px 16px;cursor:pointer;font-weight:600}
-.refresh:hover{background:var(--dark)}
-.refresh:disabled{opacity:.6;cursor:wait}
-.connection{display:flex;align-items:center;gap:10px;background:white;
-  border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:20px}
-.dot{width:10px;height:10px;border-radius:50%;background:#a3ada6;flex-shrink:0}
-.dot.ok{background:#22a060}
-.dot.bad{background:var(--red)}
-.connection-text{flex:1;min-width:0}
-.connection-text strong{display:block;margin-bottom:3px}
-.small{color:var(--muted);font-size:12px;line-height:1.55}
-.right-text{text-align:right}
-.section-title{font-size:16px;font-weight:750;margin:25px 0 12px}
-.section-subtitle{color:var(--muted);font-size:12px;font-weight:normal;margin-top:4px}
-.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}
-.card{background:white;border:1px solid var(--border);border-radius:16px;
-  padding:20px;box-shadow:0 5px 22px rgba(27,69,46,.055);min-width:0}
-.temp-card{grid-column:span 6;border-top:4px solid var(--green)}
-.temp-card.abnormal{border-top-color:var(--red)}
-.metric-card{grid-column:span 3}
-.status-card{grid-column:span 4}
-.chart-card{grid-column:span 6}
-.info-card{grid-column:span 12}
-.card-label{font-size:13px;color:var(--muted);font-weight:600}
-.term{display:block;margin-top:4px;color:#87938b;font-size:11px;
-  font-weight:normal;line-height:1.5}
-.temp-value{font-size:clamp(43px,6vw,65px);font-weight:800;
-  letter-spacing:-2px;margin:15px 0 8px;line-height:1.1;overflow-wrap:anywhere}
-.temp-value span{font-size:24px;letter-spacing:0;font-weight:600}
-.status-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;
-  border-radius:8px;background:var(--light);color:var(--green);
-  font-weight:700;font-size:12px}
-.status-pill.bad{background:var(--redlight);color:var(--red)}
-.status-pill.warn{background:#fff5e5;color:var(--orange)}
-.target-line{margin-top:15px;padding-top:13px;border-top:1px solid var(--border);
-  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.metric-value{font-size:clamp(25px,3vw,34px);font-weight:750;
-  margin:20px 0 7px;overflow-wrap:anywhere}
-.metric-unit{font-size:14px;font-weight:500}
-.mini-bar{height:6px;background:#edf1ee;border-radius:10px;overflow:hidden;margin-top:16px}
-.mini-bar>div{height:100%;width:0;background:var(--green);border-radius:10px;transition:width .3s}
-.status-card .status-pill{margin:17px 0 10px}
-.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.chart-head h3{font-size:15px;margin:0}
-.chart-head p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
-.legend{font-size:11px;color:var(--muted);white-space:nowrap}
-.legend span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--green)}
-canvas{display:block;width:100%;height:230px;margin-top:18px}
-.chart-note{border-top:1px solid var(--border);padding-top:11px;margin-top:8px;
-  color:var(--muted);font-size:11px;line-height:1.6}
-.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.info-item strong{display:block;margin-bottom:5px;font-size:13px}
-.info-item p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
-.footer{border-top:1px solid var(--border);padding:22px 10px;text-align:center;
-  color:var(--muted);font-size:12px;line-height:1.8}
-.error-message{display:none;padding:13px;margin-top:12px;border-radius:10px;
-  color:#9b252b;background:var(--redlight);line-height:1.6}
-@media(max-width:800px){
-  .temp-card{grid-column:span 12}
-  .metric-card{grid-column:span 6}
-  .status-card{grid-column:span 6}
-  .chart-card{grid-column:span 12}
-  .info-grid{grid-template-columns:1fr;gap:16px}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--text);
+  font:14px "Segoe UI",Arial,sans-serif
 }
-@media(max-width:440px){
-  .header{padding:20px 15px}
-  .container{width:92%;margin-top:18px}
-  .card{padding:16px}
-  .metric-card,.status-card{grid-column:span 12}
-  .right-text{text-align:left}
-  canvas{height:205px}
+button {font:inherit}
+.header {
+  background:linear-gradient(120deg,#105638,#198451);
+  color:white;padding:25px max(20px,calc((100% - 1180px)/2))
+}
+.header-inner {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap
+}
+.brand {display:flex;align-items:center;gap:13px}
+.logo {
+  width:49px;height:49px;display:grid;place-items:center;
+  background:#ffffff20;border:1px solid #ffffff35;
+  border-radius:15px;font-size:25px
+}
+.brand h1 {font-size:clamp(20px,3vw,27px);margin:0 0 5px}
+.brand p {margin:0;color:#d7f1e1;font-size:13px}
+.header-tag {
+  padding:9px 13px;border-radius:30px;background:#ffffff17;
+  border:1px solid #ffffff35;font-size:12px
+}
+.container {width:min(1180px,94%);margin:25px auto 35px}
+.welcome {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;margin-bottom:20px
+}
+.welcome h2 {margin:0 0 5px;font-size:21px}
+.welcome p {margin:0;color:var(--muted);line-height:1.6}
+.refresh {
+  border:0;border-radius:10px;background:var(--green);color:white;
+  padding:11px 16px;cursor:pointer;font-weight:600
+}
+.refresh:hover {background:var(--dark)}
+.refresh:disabled {opacity:.6;cursor:wait}
+.connection {
+  display:flex;align-items:center;gap:10px;background:white;
+  border:1px solid var(--border);border-radius:12px;
+  padding:13px 16px;margin-bottom:20px
+}
+.dot {
+  width:10px;height:10px;border-radius:50%;
+  background:#a3ada6;flex-shrink:0
+}
+.dot.ok {background:#22a060}
+.dot.bad {background:var(--red)}
+.connection-text {flex:1;min-width:0}
+.connection-text strong {display:block;margin-bottom:3px}
+.small {color:var(--muted);font-size:12px;line-height:1.55}
+.right-text {text-align:right}
+.section-title {font-size:16px;font-weight:750;margin:25px 0 12px}
+.section-subtitle {
+  color:var(--muted);font-size:12px;font-weight:normal;margin-top:4px
+}
+.grid {
+  display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px
+}
+.card {
+  background:white;border:1px solid var(--border);border-radius:16px;
+  padding:20px;box-shadow:0 5px 22px rgba(27,69,46,.055);min-width:0
+}
+.temp-card {grid-column:span 6;border-top:4px solid var(--green)}
+.temp-card.abnormal {border-top-color:var(--red)}
+.metric-card {grid-column:span 3}
+.status-card {grid-column:span 4}
+.chart-card {grid-column:span 6}
+.info-card {grid-column:span 12}
+.card-label {font-size:13px;color:var(--muted);font-weight:600}
+.term {
+  display:block;margin-top:4px;color:#87938b;font-size:11px;
+  font-weight:normal;line-height:1.5
+}
+.temp-value {
+  font-size:clamp(43px,6vw,65px);font-weight:800;
+  letter-spacing:-2px;margin:15px 0 8px;
+  line-height:1.1;overflow-wrap:anywhere
+}
+.temp-value span {font-size:24px;letter-spacing:0;font-weight:600}
+.status-pill {
+  display:inline-flex;align-items:center;gap:7px;padding:8px 11px;
+  border-radius:8px;background:var(--light);color:var(--green);
+  font-weight:700;font-size:12px
+}
+.status-pill.bad {background:var(--redlight);color:var(--red)}
+.status-pill.warn {background:#fff5e5;color:var(--orange)}
+.target-line {
+  margin-top:15px;padding-top:13px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
+}
+.metric-value {
+  font-size:clamp(25px,3vw,34px);font-weight:750;
+  margin:20px 0 7px;overflow-wrap:anywhere
+}
+.metric-unit {font-size:14px;font-weight:500}
+.mini-bar {
+  height:6px;background:#edf1ee;border-radius:10px;
+  overflow:hidden;margin-top:16px
+}
+.mini-bar>div {
+  height:100%;width:0;background:var(--green);
+  border-radius:10px;transition:width .3s
+}
+.status-card .status-pill {margin:17px 0 10px}
+.chart-head {
+  display:flex;justify-content:space-between;
+  align-items:flex-start;gap:10px
+}
+.chart-head h3 {font-size:15px;margin:0}
+.chart-head p {
+  margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5
+}
+.legend {font-size:11px;color:var(--muted);white-space:nowrap}
+.legend span {
+  display:inline-block;width:8px;height:8px;
+  border-radius:50%;margin-right:5px;background:var(--green)
+}
+canvas {display:block;width:100%;height:230px;margin-top:18px}
+.chart-note {
+  border-top:1px solid var(--border);padding-top:11px;margin-top:8px;
+  color:var(--muted);font-size:11px;line-height:1.6
+}
+.info-grid {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px
+}
+.info-item strong {display:block;margin-bottom:5px;font-size:13px}
+.info-item p {
+  margin:0;color:var(--muted);font-size:12px;line-height:1.7
+}
+.footer {
+  border-top:1px solid var(--border);padding:22px 10px;text-align:center;
+  color:var(--muted);font-size:12px;line-height:1.8
+}
+.error-message {
+  display:none;padding:13px;margin-top:12px;border-radius:10px;
+  color:#9b252b;background:var(--redlight);line-height:1.6
+}
+
+/* PERINGATAN GANGGUAN PEMANAS */
+.heater-warning {
+  display:none;
+  grid-column:span 12;
+  background:#fff0f0;
+  border:2px solid #d83c45;
+  border-left:7px solid #d83c45;
+  border-radius:14px;
+  padding:20px;
+  color:#92252c;
+  box-shadow:0 5px 22px rgba(216,60,69,.10);
+  animation:warningPulse 2s ease-in-out infinite;
+}
+.heater-warning h3 {
+  margin:0 0 10px;
+  font-size:17px;
+  color:#c62832;
+}
+.heater-warning p {margin:7px 0;line-height:1.7}
+.heater-warning .warning-note {
+  font-size:12px;color:#8b4448
+}
+@keyframes warningPulse {
+  0%,100% {box-shadow:0 5px 22px rgba(216,60,69,.08)}
+  50% {box-shadow:0 5px 24px rgba(216,60,69,.22)}
+}
+@media(max-width:800px) {
+  .temp-card {grid-column:span 12}
+  .metric-card {grid-column:span 6}
+  .status-card {grid-column:span 6}
+  .chart-card {grid-column:span 12}
+  .info-grid {grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:440px) {
+  .header {padding:20px 15px}
+  .container {width:92%;margin-top:18px}
+  .card {padding:16px}
+  .metric-card,.status-card {grid-column:span 12}
+  .right-text {text-align:left}
+  canvas {height:205px}
 }
 </style>
 </head>
@@ -159,8 +248,26 @@ canvas{display:block;width:100%;height:230px;margin-top:18px}
   </div>
 
   <section class="grid">
+
+    <!-- KARTU PERINGATAN PEMANAS -->
+    <div class="heater-warning" id="heaterWarning" role="alert" aria-live="assertive">
+      <h3>🚨 PERINGATAN: KEMUNGKINAN PEMANAS TIDAK BERFUNGSI</h3>
+      <p id="heaterWarningReason">
+        PWM meningkat, tetapi suhu belum menunjukkan kenaikan yang diharapkan.
+      </p>
+      <p>
+        <strong>Yang perlu diperiksa:</strong>
+        lampu pemanas, catu daya, konektor, dan sambungan kabel.
+      </p>
+      <p class="warning-note">
+        Peringatan berdasarkan tren data sensor dan PWM. Kondisi ini belum
+        membuktikan bahwa lampu mati atau listrik terputus.
+      </p>
+    </div>
+
     <div class="card temp-card" id="tempCard">
-      <div class="card-label">🌡️ Suhu kandang
+      <div class="card-label">
+        🌡️ Suhu kandang
         <span class="term">Pembacaan temperatur dari sensor DHT22.</span>
       </div>
       <div class="temp-value" id="tempValue">-- <span>°C</span></div>
@@ -178,7 +285,8 @@ canvas{display:block;width:100%;height:230px;margin-top:18px}
     </div>
 
     <div class="card metric-card">
-      <div class="card-label">💧 Kelembapan
+      <div class="card-label">
+        💧 Kelembapan
         <span class="term">Pembacaan kelembapan udara.</span>
       </div>
       <div class="metric-value" id="humidityValue">-- <span class="metric-unit">%</span></div>
@@ -187,7 +295,8 @@ canvas{display:block;width:100%;height:230px;margin-top:18px}
     </div>
 
     <div class="card metric-card">
-      <div class="card-label">🔥 PWM aktual
+      <div class="card-label">
+        🔥 PWM aktual
         <span class="term">Nilai kendali pemanas yang diterapkan.</span>
       </div>
       <div class="metric-value" id="pwmValue">-- <span class="metric-unit">/ 255</span></div>
@@ -196,7 +305,8 @@ canvas{display:block;width:100%;height:230px;margin-top:18px}
     </div>
 
     <div class="card metric-card">
-      <div class="card-label">🎯 Target PWM
+      <div class="card-label">
+        🎯 Target PWM
         <span class="term">Nilai kendali yang dituju program.</span>
       </div>
       <div class="metric-value" id="targetValue">-- <span class="metric-unit">/ 255</span></div>
@@ -240,7 +350,9 @@ canvas{display:block;width:100%;height:230px;margin-top:18px}
           <h3>Riwayat kelembapan</h3>
           <p>Perubahan kelembapan udara.</p>
         </div>
-        <div class="legend"><span style="background:#4285e8"></span>Kelembapan (%)</div>
+        <div class="legend">
+          <span style="background:#4285e8"></span>Kelembapan (%)
+        </div>
       </div>
       <canvas id="humidityChart"></canvas>
       <div class="chart-note">Grafik diperbarui ketika data baru diterima dari cloud.</div>
@@ -455,6 +567,123 @@ function updateCharts() {
   drawChart("humidityChart", humidityHistory, "#4285e8", "%");
 }
 
+/*
+  DETEKSI KEMUNGKINAN GANGGUAN PEMANAS
+
+  Syarat:
+  1. Sensor harus valid.
+  2. Pemanas harus diizinkan oleh ESP32.
+  3. PWM aktual saat ini dan data pembanding minimal 30%.
+  4. Suhu saat ini masih di bawah 37,5°C.
+  5. Data pembanding sekitar 55–90 detik sebelumnya tersedia.
+  6. Kenaikan suhu kurang dari 0,2°C.
+
+  Ini hanya indikasi dari data cloud, bukan bukti pasti lampu mati.
+*/
+function checkHeaterWarning(feeds) {
+  const warning = document.getElementById("heaterWarning");
+  const reason = document.getElementById("heaterWarningReason");
+
+  function hideWarning() {
+    warning.style.display = "none";
+  }
+
+  if (!feeds || feeds.length < 2) {
+    hideWarning();
+    return;
+  }
+
+  const latest = feeds[feeds.length - 1];
+
+  const nowTemp = getNumber(latest.field1);
+  const nowPWM = getNumber(latest.field3);
+  const tempCode = getNumber(latest.field5);
+  const heater = getNumber(latest.field6);
+  const sensor = getNumber(latest.field7);
+
+  if (
+    nowTemp === null ||
+    nowPWM === null ||
+    sensor !== 1 ||
+    heater !== 1 ||
+    tempCode === 3
+  ) {
+    hideWarning();
+    return;
+  }
+
+  const latestTime = new Date(latest.created_at).getTime();
+
+  if (!Number.isFinite(latestTime)) {
+    hideWarning();
+    return;
+  }
+
+  // Cari catatan historis sekitar satu menit sebelumnya.
+  let old = null;
+
+  for (let i = feeds.length - 2; i >= 0; i--) {
+    const oldTime = new Date(feeds[i].created_at).getTime();
+
+    if (!Number.isFinite(oldTime)) continue;
+
+    const elapsed = latestTime - oldTime;
+
+    if (elapsed >= 55000 && elapsed <= 90000) {
+      old = feeds[i];
+      break;
+    }
+  }
+
+  // Data historis belum cukup: jangan membuat klaim gangguan.
+  if (!old) {
+    hideWarning();
+    return;
+  }
+
+  const oldTemp = getNumber(old.field1);
+  const oldPWM = getNumber(old.field3);
+  const oldSensor = getNumber(old.field7);
+  const oldHeater = getNumber(old.field6);
+  const oldTempCode = getNumber(old.field5);
+
+  if (
+    oldTemp === null ||
+    oldPWM === null ||
+    oldSensor !== 1 ||
+    oldHeater !== 1 ||
+    oldTempCode === 3
+  ) {
+    hideWarning();
+    return;
+  }
+
+  const currentPWMPercent = nowPWM / 255 * 100;
+  const oldPWMPercent = oldPWM / 255 * 100;
+  const temperatureRise = nowTemp - oldTemp;
+
+  const possibleFault =
+    currentPWMPercent >= 30 &&
+    oldPWMPercent >= 30 &&
+    nowTemp < 37.5 &&
+    temperatureRise < 0.2;
+
+  if (possibleFault) {
+    warning.style.display = "block";
+
+    reason.textContent =
+      "PWM aktual saat ini " +
+      currentPWMPercent.toFixed(1).replace(".", ",") +
+      "%, sedangkan suhu berubah " +
+      (temperatureRise >= 0 ? "+" : "") +
+      temperatureRise.toFixed(2).replace(".", ",") +
+      " °C selama sekitar satu menit. Periksa kemungkinan pemanas tidak bekerja, " +
+      "catu daya terganggu, sambungan longgar, atau panas yang dihasilkan tidak mencukupi.";
+  } else {
+    hideWarning();
+  }
+}
+
 function updateConnection(isOk, title, description) {
   document.getElementById("connectionDot").className =
     "dot " + (isOk ? "ok" : "bad");
@@ -487,24 +716,32 @@ function updateDashboard(latest, feeds) {
   setBar("targetBar", target, 255);
 
   const tempCard = document.getElementById("tempCard");
-  const isProblem = temp === null || tempCode === 0 ||
-    tempCode === 2 || tempCode === 3 || sensor === 0;
+
+  const isProblem =
+    temp === null ||
+    tempCode === 0 ||
+    tempCode === 2 ||
+    tempCode === 3 ||
+    sensor === 0;
 
   tempCard.classList.toggle("abnormal", isProblem);
 
-  setPill("tempPill",
+  setPill(
+    "tempPill",
     tempCode === null ? "● Status belum tersedia"
       : "● " + statusName(tempCode),
     isProblem ? "bad" : tempCode === 1 ? "" : "warn"
   );
 
-  setPill("statusPill",
+  setPill(
+    "statusPill",
     tempCode === null ? "● Status belum tersedia"
       : "● " + statusName(tempCode),
     isProblem ? "bad" : tempCode === 1 ? "" : "warn"
   );
 
-  put("statusExplanation",
+  put(
+    "statusExplanation",
     tempCode === 0 ? "Suhu berada di bawah rentang target."
     : tempCode === 1 ? "ESP32 melaporkan suhu berada pada status target."
     : tempCode === 2 ? "Suhu berada di atas rentang target."
@@ -514,7 +751,8 @@ function updateDashboard(latest, feeds) {
 
   if (heater === 1) {
     setPill("heaterPill", "● Pemanas diizinkan", "");
-    put("heaterExplanation",
+    put(
+      "heaterExplanation",
       "Program mengizinkan pemanas bekerja. PWM aktual menunjukkan nilai kendali yang diterapkan."
     );
   } else if (heater === 0) {
@@ -550,13 +788,17 @@ function updateDashboard(latest, feeds) {
 
   updateCharts();
 
+  // Evaluasi gangguan pemanas setiap data cloud diterima.
+  checkHeaterWarning(feeds);
+
   const updatedAt = latest.created_at
     ? formatTime(latest.created_at, true)
     : "--";
 
   updateConnection(
     true,
-    isProblem ? "Data diterima · Kondisi perlu diperiksa"
+    isProblem
+      ? "Data diterima · Kondisi perlu diperiksa"
       : "Data berhasil diperbarui",
     "Waktu data terakhir: " + updatedAt
   );
@@ -564,6 +806,7 @@ function updateDashboard(latest, feeds) {
 
 async function loadData(manual = false) {
   if (loading) return;
+
   loading = true;
 
   const btn = document.getElementById("refreshBtn");
@@ -571,7 +814,6 @@ async function loadData(manual = false) {
   btn.textContent = "Memuat...";
 
   try {
-    // Parameter unik mencegah browser menggunakan respons cache lama.
     const url = `${API_URL}&_=${Date.now()}`;
 
     const response = await fetch(url, {
@@ -622,7 +864,6 @@ function updateClock() {
 function startAutoRefresh() {
   if (timerId !== null) clearInterval(timerId);
 
-  // Coba mengambil data baru setiap 5 detik.
   timerId = setInterval(() => {
     if (!document.hidden) loadData();
   }, POLLING_INTERVAL);
