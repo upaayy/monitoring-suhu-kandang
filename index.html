@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -8,388 +9,109 @@
 
 <style>
 :root {
-  --green: #16764b;
-  --green-dark: #105638;
-  --green-light: #e8f7ee;
-  --red: #d83c45;
-  --red-light: #fff0f0;
-  --orange: #b86a12;
-  --orange-light: #fff5e5;
-  --bg: #f5f8f6;
-  --white: #fff;
-  --text: #1d3027;
-  --muted: #75837b;
-  --border: #e4ebe6;
-  --shadow: 0 5px 22px rgba(27, 69, 46, .055);
+  --green:#16764b;
+  --dark:#105638;
+  --light:#e8f7ee;
+  --red:#d83c45;
+  --redlight:#fff0f0;
+  --orange:#b86a12;
+  --bg:#f5f8f6;
+  --text:#1d3027;
+  --muted:#75837b;
+  --border:#e4ebe6;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
-  font-size: 14px;
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:14px "Segoe UI",Arial,sans-serif}
+button{font:inherit}
+.header{background:linear-gradient(120deg,#105638,#198451);
+  color:white;padding:25px max(20px,calc((100% - 1180px)/2))}
+.header-inner{display:flex;justify-content:space-between;align-items:center;
+  gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:49px;height:49px;display:grid;place-items:center;
+  background:#ffffff20;border:1px solid #ffffff35;border-radius:15px;font-size:25px}
+.brand h1{font-size:clamp(20px,3vw,27px);margin:0 0 5px}
+.brand p{margin:0;color:#d7f1e1;font-size:13px}
+.header-tag{padding:9px 13px;border-radius:30px;background:#ffffff17;
+  border:1px solid #ffffff35;font-size:12px}
+.container{width:min(1180px,94%);margin:25px auto 35px}
+.welcome{display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;margin-bottom:20px}
+.welcome h2{margin:0 0 5px;font-size:21px}
+.welcome p{margin:0;color:var(--muted);line-height:1.6}
+.refresh{border:0;border-radius:10px;background:var(--green);color:white;
+  padding:11px 16px;cursor:pointer;font-weight:600}
+.refresh:hover{background:var(--dark)}
+.refresh:disabled{opacity:.6;cursor:wait}
+.connection{display:flex;align-items:center;gap:10px;background:white;
+  border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:20px}
+.dot{width:10px;height:10px;border-radius:50%;background:#a3ada6;flex-shrink:0}
+.dot.ok{background:#22a060}
+.dot.bad{background:var(--red)}
+.connection-text{flex:1;min-width:0}
+.connection-text strong{display:block;margin-bottom:3px}
+.small{color:var(--muted);font-size:12px;line-height:1.55}
+.right-text{text-align:right}
+.section-title{font-size:16px;font-weight:750;margin:25px 0 12px}
+.section-subtitle{color:var(--muted);font-size:12px;font-weight:normal;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}
+.card{background:white;border:1px solid var(--border);border-radius:16px;
+  padding:20px;box-shadow:0 5px 22px rgba(27,69,46,.055);min-width:0}
+.temp-card{grid-column:span 6;border-top:4px solid var(--green)}
+.temp-card.abnormal{border-top-color:var(--red)}
+.metric-card{grid-column:span 3}
+.status-card{grid-column:span 4}
+.chart-card{grid-column:span 6}
+.info-card{grid-column:span 12}
+.card-label{font-size:13px;color:var(--muted);font-weight:600}
+.term{display:block;margin-top:4px;color:#87938b;font-size:11px;
+  font-weight:normal;line-height:1.5}
+.temp-value{font-size:clamp(43px,6vw,65px);font-weight:800;
+  letter-spacing:-2px;margin:15px 0 8px;line-height:1.1;overflow-wrap:anywhere}
+.temp-value span{font-size:24px;letter-spacing:0;font-weight:600}
+.status-pill{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;
+  border-radius:8px;background:var(--light);color:var(--green);
+  font-weight:700;font-size:12px}
+.status-pill.bad{background:var(--redlight);color:var(--red)}
+.status-pill.warn{background:#fff5e5;color:var(--orange)}
+.target-line{margin-top:15px;padding-top:13px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.metric-value{font-size:clamp(25px,3vw,34px);font-weight:750;
+  margin:20px 0 7px;overflow-wrap:anywhere}
+.metric-unit{font-size:14px;font-weight:500}
+.mini-bar{height:6px;background:#edf1ee;border-radius:10px;overflow:hidden;margin-top:16px}
+.mini-bar>div{height:100%;width:0;background:var(--green);border-radius:10px;transition:width .3s}
+.status-card .status-pill{margin:17px 0 10px}
+.chart-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.chart-head h3{font-size:15px;margin:0}
+.chart-head p{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+.legend{font-size:11px;color:var(--muted);white-space:nowrap}
+.legend span{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--green)}
+canvas{display:block;width:100%;height:230px;margin-top:18px}
+.chart-note{border-top:1px solid var(--border);padding-top:11px;margin-top:8px;
+  color:var(--muted);font-size:11px;line-height:1.6}
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.info-item strong{display:block;margin-bottom:5px;font-size:13px}
+.info-item p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+.footer{border-top:1px solid var(--border);padding:22px 10px;text-align:center;
+  color:var(--muted);font-size:12px;line-height:1.8}
+.error-message{display:none;padding:13px;margin-top:12px;border-radius:10px;
+  color:#9b252b;background:var(--redlight);line-height:1.6}
+@media(max-width:800px){
+  .temp-card{grid-column:span 12}
+  .metric-card{grid-column:span 6}
+  .status-card{grid-column:span 6}
+  .chart-card{grid-column:span 12}
+  .info-grid{grid-template-columns:1fr;gap:16px}
 }
-
-button { font: inherit; }
-
-.header {
-  background: linear-gradient(120deg, #105638, #198451);
-  color: white;
-  padding: 25px max(20px, calc((100% - 1180px)/2));
-}
-
-.header-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.logo {
-  width: 49px;
-  height: 49px;
-  display: grid;
-  place-items: center;
-  background: #ffffff20;
-  border: 1px solid #ffffff35;
-  border-radius: 15px;
-  font-size: 25px;
-}
-
-.brand h1 {
-  font-size: clamp(20px, 3vw, 27px);
-  margin: 0 0 5px;
-  letter-spacing: -.5px;
-}
-
-.brand p {
-  margin: 0;
-  color: #d7f1e1;
-  font-size: 13px;
-}
-
-.header-tag {
-  padding: 9px 13px;
-  border-radius: 30px;
-  background: #ffffff17;
-  border: 1px solid #ffffff35;
-  font-size: 12px;
-}
-
-.container {
-  width: min(1180px, 94%);
-  margin: 25px auto 35px;
-}
-
-.welcome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  flex-wrap: wrap;
-  margin-bottom: 20px;
-}
-
-.welcome h2 {
-  margin: 0 0 5px;
-  font-size: 21px;
-}
-
-.welcome p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
-.refresh {
-  border: 0;
-  border-radius: 10px;
-  background: var(--green);
-  color: white;
-  padding: 11px 16px;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.refresh:hover { background: var(--green-dark); }
-.refresh:disabled { opacity: .6; cursor: wait; }
-
-.connection {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 13px 16px;
-  margin-bottom: 20px;
-  box-shadow: var(--shadow);
-}
-
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #a3ada6;
-  flex-shrink: 0;
-}
-
-.dot.ok { background: #22a060; }
-.dot.bad { background: var(--red); }
-
-.connection-text { flex: 1; min-width: 0; }
-.connection-text strong { display: block; margin-bottom: 3px; }
-.small { color: var(--muted); font-size: 12px; line-height: 1.55; }
-.right-text { text-align: right; }
-
-.section-title {
-  font-size: 16px;
-  font-weight: 750;
-  margin: 25px 0 12px;
-}
-
-.section-subtitle {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: normal;
-  margin-top: 4px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 15px;
-}
-
-.card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: var(--shadow);
-  min-width: 0;
-}
-
-.temp-card { grid-column: span 6; }
-.metric-card { grid-column: span 3; }
-.status-card { grid-column: span 4; }
-.chart-card { grid-column: span 6; }
-.info-card { grid-column: span 12; }
-
-.temp-card {
-  position: relative;
-  overflow: hidden;
-  border-top: 4px solid var(--green);
-}
-
-.temp-card.abnormal { border-top-color: var(--red); }
-
-.card-label {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.term {
-  display: block;
-  margin-top: 4px;
-  color: #87938b;
-  font-size: 11px;
-  font-weight: normal;
-  line-height: 1.5;
-}
-
-.temp-value {
-  font-size: clamp(43px, 6vw, 65px);
-  font-weight: 800;
-  letter-spacing: -2px;
-  margin: 15px 0 8px;
-  line-height: 1.1;
-  overflow-wrap: anywhere;
-}
-
-.temp-value span {
-  font-size: 24px;
-  letter-spacing: 0;
-  font-weight: 600;
-}
-
-.status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 11px;
-  border-radius: 8px;
-  background: var(--green-light);
-  color: var(--green);
-  font-weight: 700;
-  font-size: 12px;
-}
-
-.status-pill.bad {
-  background: var(--red-light);
-  color: var(--red);
-}
-
-.status-pill.warn {
-  background: var(--orange-light);
-  color: var(--orange);
-}
-
-.target-line {
-  margin-top: 15px;
-  padding-top: 13px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.metric-value {
-  font-size: clamp(25px, 3vw, 34px);
-  font-weight: 750;
-  margin: 20px 0 7px;
-  overflow-wrap: anywhere;
-}
-
-.metric-unit {
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.mini-bar {
-  height: 6px;
-  background: #edf1ee;
-  border-radius: 10px;
-  overflow: hidden;
-  margin-top: 16px;
-}
-
-.mini-bar > div {
-  height: 100%;
-  width: 0;
-  background: var(--green);
-  border-radius: 10px;
-  transition: width .3s;
-}
-
-.status-card .status-pill { margin: 17px 0 10px; }
-
-.chart-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-.chart-head h3 {
-  font-size: 15px;
-  margin: 0;
-}
-
-.chart-head p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-.legend {
-  font-size: 11px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.legend span {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  margin-right: 5px;
-  background: var(--green);
-}
-
-canvas {
-  display: block;
-  width: 100%;
-  height: 230px;
-  margin-top: 18px;
-}
-
-.chart-note {
-  border-top: 1px solid var(--border);
-  padding-top: 11px;
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.info-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.info-item strong {
-  display: block;
-  margin-bottom: 5px;
-  font-size: 13px;
-}
-
-.info-item p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 22px 10px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.error-message {
-  display: none;
-  padding: 13px;
-  margin-top: 12px;
-  border-radius: 10px;
-  color: #9b252b;
-  background: var(--red-light);
-  line-height: 1.6;
-}
-
-@media (max-width: 800px) {
-  .temp-card { grid-column: span 12; }
-  .metric-card { grid-column: span 6; }
-  .status-card { grid-column: span 6; }
-  .chart-card { grid-column: span 12; }
-  .info-grid { grid-template-columns: 1fr; gap: 16px; }
-}
-
-@media (max-width: 440px) {
-  .header { padding: 20px 15px; }
-  .container { width: 92%; margin-top: 18px; }
-  .card { padding: 16px; }
-  .metric-card { grid-column: span 12; }
-  .status-card { grid-column: span 12; }
-  .right-text { text-align: left; }
-  canvas { height: 205px; }
+@media(max-width:440px){
+  .header{padding:20px 15px}
+  .container{width:92%;margin-top:18px}
+  .card{padding:16px}
+  .metric-card,.status-card{grid-column:span 12}
+  .right-text{text-align:left}
+  canvas{height:205px}
 }
 </style>
 </head>
@@ -414,7 +136,7 @@ canvas {
       <h2>Ringkasan kondisi kandang</h2>
       <p>Data sensor, kondisi pemanas, dan perubahan lingkungan.</p>
     </div>
-    <button class="refresh" id="refreshBtn" onclick="loadData()">
+    <button class="refresh" id="refreshBtn" onclick="loadData(true)">
       ↻ Perbarui data
     </button>
   </div>
@@ -423,160 +145,121 @@ canvas {
     <span class="dot" id="connectionDot"></span>
     <div class="connection-text">
       <strong id="connectionTitle">Menghubungkan ke ThingSpeak...</strong>
-      <span class="small" id="connectionDesc">
-        Mengambil data pengukuran terakhir dari penyimpanan cloud.
-      </span>
+      <span class="small" id="connectionDesc">Menunggu data cloud.</span>
     </div>
     <div class="right-text">
-      <div class="small">Pembaruan halaman</div>
+      <div class="small">Jam perangkat</div>
       <strong id="clock">--:--:--</strong>
     </div>
   </div>
 
   <div class="section-title">
     Kondisi saat ini
-    <div class="section-subtitle">
-      Ringkasan dari pengukuran terakhir yang diterima.
-    </div>
+    <div class="section-subtitle">Ringkasan pengukuran terakhir yang diterima.</div>
   </div>
 
   <section class="grid">
     <div class="card temp-card" id="tempCard">
-      <div class="card-label">
-        🌡️ Suhu kandang
-        <span class="term">Temperatur udara yang dibaca sensor DHT22.</span>
+      <div class="card-label">🌡️ Suhu kandang
+        <span class="term">Pembacaan temperatur dari sensor DHT22.</span>
       </div>
       <div class="temp-value" id="tempValue">-- <span>°C</span></div>
-      <div class="status-pill" id="tempPill">● Menunggu data</div>
+      <div class="status-pill warn" id="tempPill">● Menunggu data</div>
       <div class="target-line">
         <div>
-          <div class="small">Rentang suhu target</div>
+          <div class="small">Rentang target</div>
           <strong>37,5–38,0 °C</strong>
         </div>
         <div class="right-text">
-          <div class="small">Waktu pengukuran</div>
+          <div class="small">Waktu data sensor</div>
           <strong id="sensorTime">--</strong>
         </div>
       </div>
     </div>
 
     <div class="card metric-card">
-      <div class="card-label">
-        💧 Kelembapan
-        <span class="term">Banyaknya uap air di udara, dalam persen.</span>
+      <div class="card-label">💧 Kelembapan
+        <span class="term">Pembacaan kelembapan udara.</span>
       </div>
-      <div class="metric-value" id="humidityValue">
-        -- <span class="metric-unit">%</span>
-      </div>
-      <div class="small">Pembacaan sensor DHT22</div>
+      <div class="metric-value" id="humidityValue">-- <span class="metric-unit">%</span></div>
+      <div class="small">Sensor DHT22</div>
       <div class="mini-bar"><div id="humidityBar"></div></div>
     </div>
 
     <div class="card metric-card">
-      <div class="card-label">
-        🔥 Daya kendali pemanas
-        <span class="term">PWM mengatur daya pemanas melalui sinyal pulsa.</span>
+      <div class="card-label">🔥 PWM aktual
+        <span class="term">Nilai kendali pemanas yang diterapkan.</span>
       </div>
-      <div class="metric-value" id="pwmValue">
-        -- <span class="metric-unit">/ 255</span>
-      </div>
-      <div class="small" id="pwmPercent">Nilai kendali aktual</div>
+      <div class="metric-value" id="pwmValue">-- <span class="metric-unit">/ 255</span></div>
+      <div class="small" id="pwmPercent">Belum tersedia</div>
       <div class="mini-bar"><div id="pwmBar"></div></div>
     </div>
 
     <div class="card metric-card">
-      <div class="card-label">
-        🎯 Target kendali
-        <span class="term">Nilai PWM yang diminta oleh program kontrol.</span>
+      <div class="card-label">🎯 Target PWM
+        <span class="term">Nilai kendali yang dituju program.</span>
       </div>
-      <div class="metric-value" id="targetValue">
-        -- <span class="metric-unit">/ 255</span>
-      </div>
-      <div class="small">Nilai tujuan pengaturan pemanas</div>
+      <div class="metric-value" id="targetValue">-- <span class="metric-unit">/ 255</span></div>
+      <div class="small">Skala keluaran 8-bit</div>
       <div class="mini-bar"><div id="targetBar"></div></div>
     </div>
 
     <div class="card status-card">
       <div class="card-label">📊 Status suhu</div>
       <div class="status-pill warn" id="statusPill">● Menunggu data</div>
-      <div class="small" id="statusExplanation">
-        Status suhu akan ditampilkan setelah data diterima.
-      </div>
+      <div class="small" id="statusExplanation">Menunggu data ESP32.</div>
     </div>
 
     <div class="card status-card">
       <div class="card-label">🔥 Status pemanas</div>
       <div class="status-pill warn" id="heaterPill">● Menunggu data</div>
-      <div class="small" id="heaterExplanation">
-        Status izin pemanas akan ditampilkan setelah data diterima.
-      </div>
+      <div class="small" id="heaterExplanation">Menunggu data ESP32.</div>
     </div>
 
     <div class="card status-card">
-      <div class="card-label">🔌 Status sensor</div>
+      <div class="card-label">🧪 Status sensor</div>
       <div class="status-pill warn" id="sensorPill">● Menunggu data</div>
-      <div class="small" id="sensorExplanation">
-        Kondisi sensor akan ditampilkan setelah data diterima.
-      </div>
+      <div class="small" id="sensorExplanation">Menunggu data ESP32.</div>
     </div>
 
     <div class="card chart-card">
       <div class="chart-head">
         <div>
-          <h3>Grafik perubahan suhu</h3>
-          <p>Riwayat pengukuran dari ThingSpeak.</p>
+          <h3>Riwayat suhu</h3>
+          <p>Perubahan temperatur dari waktu ke waktu.</p>
         </div>
         <div class="legend"><span></span>Suhu (°C)</div>
       </div>
       <canvas id="tempChart"></canvas>
-      <div class="chart-note">
-        Grafik menampilkan hingga 20 data terbaru yang tersedia pada channel.
-      </div>
+      <div class="chart-note">Hingga 20 catatan terakhir yang tersedia di ThingSpeak.</div>
     </div>
 
     <div class="card chart-card">
       <div class="chart-head">
         <div>
-          <h3>Grafik kelembapan</h3>
-          <p>Perubahan kelembapan berdasarkan pembacaan DHT22.</p>
+          <h3>Riwayat kelembapan</h3>
+          <p>Perubahan kelembapan udara.</p>
         </div>
-        <div class="legend">
-          <span style="background:#4285e8"></span>Kelembapan (%)
-        </div>
+        <div class="legend"><span style="background:#4285e8"></span>Kelembapan (%)</div>
       </div>
       <canvas id="humidityChart"></canvas>
-      <div class="chart-note">
-        Grafik diperbarui otomatis ketika data baru tersedia.
-      </div>
+      <div class="chart-note">Grafik diperbarui ketika data baru diterima dari cloud.</div>
     </div>
 
     <div class="card info-card">
-      <div class="section-title" style="margin-top:0">
-        Informasi sistem
-      </div>
+      <div class="section-title" style="margin-top:0">Informasi sistem</div>
       <div class="info-grid">
         <div class="info-item">
           <strong>🌡️ Sensor DHT22</strong>
-          <p>
-            Sensor mengukur suhu dan kelembapan udara. Data sensor dikirim
-            oleh ESP32 ke ThingSpeak untuk ditampilkan pada dashboard.
-          </p>
+          <p>Mengukur suhu dan kelembapan udara. Data ditampilkan setelah ESP32 mengirimkannya ke ThingSpeak.</p>
         </div>
         <div class="info-item">
           <strong>⚙️ Kendali PWM</strong>
-          <p>
-            PWM aktual adalah keluaran kendali yang sedang diterapkan.
-            Nilai target adalah keluaran yang dituju program. Angka 255
-            merupakan skala penuh 8-bit, bukan persentase suhu.
-          </p>
+          <p>PWM aktual adalah nilai keluaran yang sedang diterapkan. Target PWM adalah nilai yang dituju program. Nilai 255 merupakan skala penuh 8-bit.</p>
         </div>
         <div class="info-item">
           <strong>☁️ Data cloud</strong>
-          <p>
-            Cloud berarti penyimpanan melalui internet. Dashboard ini
-            membaca data ThingSpeak; pengaturan pemanas tetap dijalankan
-            secara lokal oleh ESP32.
-          </p>
+          <p>Dashboard membaca data ThingSpeak melalui internet. Pengendalian pemanas tetap dijalankan secara lokal oleh ESP32.</p>
         </div>
       </div>
     </div>
@@ -588,51 +271,49 @@ canvas {
 <footer class="footer">
   <strong>Monitoring dan Pengendalian Suhu Kandang Ayam</strong><br>
   ESP32 · DHT22 · ThingSpeak · GitHub Pages<br>
-  Dashboard mencoba mengambil data baru setiap 20 detik.
+  Dashboard mencoba mengambil data baru setiap 5 detik.
 </footer>
 
 <script>
 const CHANNEL_ID = "3610852";
-
 const API_URL =
   `https://api.thingspeak.com/channels/${CHANNEL_ID}/feeds.json?results=20`;
+
+const POLLING_INTERVAL = 5000;
 
 let tempHistory = [];
 let humidityHistory = [];
 let loading = false;
+let timerId = null;
 
 function getNumber(value) {
-  if (value === null || value === undefined || value === "") {
-    return null;
-  }
-
+  if (value === null || value === undefined || value === "") return null;
   const n = Number(value);
   return Number.isFinite(n) ? n : null;
 }
 
 function fmt(value, digits = 1) {
-  return value === null
-    ? "--"
-    : value.toFixed(digits).replace(".", ",");
+  return value === null ? "--" : value.toFixed(digits).replace(".", ",");
 }
 
 function put(id, value) {
-  document.getElementById(id).textContent = value;
+  const el = document.getElementById(id);
+  if (el) el.textContent = value;
 }
 
 function setPill(id, text, type = "") {
   const el = document.getElementById(id);
+  if (!el) return;
   el.textContent = text;
   el.className = "status-pill" + (type ? " " + type : "");
 }
 
 function setBar(id, value, max = 255) {
   const el = document.getElementById(id);
-
+  if (!el) return;
   const pct = value === null
     ? 0
     : Math.max(0, Math.min(100, value / max * 100));
-
   el.style.width = pct + "%";
 }
 
@@ -646,8 +327,32 @@ function statusName(code) {
   }
 }
 
+function formatTime(value, includeDate = false) {
+  if (!value) return "--";
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "--";
+
+  return date.toLocaleString("id-ID", includeDate
+    ? {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }
+    : {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }
+  );
+}
+
 function drawChart(id, history, color, unit) {
   const canvas = document.getElementById(id);
+  if (!canvas) return;
+
   const rect = canvas.getBoundingClientRect();
   const ratio = window.devicePixelRatio || 1;
   const width = Math.max(rect.width, 200);
@@ -657,7 +362,6 @@ function drawChart(id, history, color, unit) {
   canvas.height = Math.round(height * ratio);
 
   const ctx = canvas.getContext("2d");
-
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.clearRect(0, 0, width, height);
 
@@ -674,7 +378,6 @@ function drawChart(id, history, color, unit) {
   const right = 12;
   const top = 17;
   const bottom = 30;
-
   const plotW = width - left - right;
   const plotH = height - top - bottom;
 
@@ -726,11 +429,8 @@ function drawChart(id, history, color, unit) {
   ctx.beginPath();
 
   pts.forEach((p, i) => {
-    if (i === 0) {
-      ctx.moveTo(p.x, p.y);
-    } else {
-      ctx.lineTo(p.x, p.y);
-    }
+    if (i === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
   });
 
   ctx.stroke();
@@ -746,7 +446,6 @@ function drawChart(id, history, color, unit) {
   ctx.font = "10px Segoe UI, Arial";
   ctx.textAlign = "left";
   ctx.fillText(pts[0].time, left, height - 7);
-
   ctx.textAlign = "right";
   ctx.fillText(pts[pts.length - 1].time, width - right, height - 7);
 }
@@ -756,236 +455,157 @@ function updateCharts() {
   drawChart("humidityChart", humidityHistory, "#4285e8", "%");
 }
 
-function formatTime(value, includeDate = false) {
-  if (!value) return "--";
+function updateConnection(isOk, title, description) {
+  document.getElementById("connectionDot").className =
+    "dot " + (isOk ? "ok" : "bad");
 
-  const date = new Date(value);
+  put("connectionTitle", title);
+  put("connectionDesc", description);
+}
 
-  if (Number.isNaN(date.getTime())) return "--";
+function updateDashboard(latest, feeds) {
+  const temp = getNumber(latest.field1);
+  const humidity = getNumber(latest.field2);
+  const pwm = getNumber(latest.field3);
+  const target = getNumber(latest.field4);
+  const tempCode = getNumber(latest.field5);
+  const heater = getNumber(latest.field6);
+  const sensor = getNumber(latest.field7);
 
-  return date.toLocaleString(
-    "id-ID",
-    includeDate
-      ? {
-          day: "2-digit",
-          month: "short",
-          hour: "2-digit",
-          minute: "2-digit"
-        }
-      : {
-          hour: "2-digit",
-          minute: "2-digit"
-        }
+  put("tempValue", temp === null ? "-- °C" : fmt(temp, 2) + " °C");
+  put("humidityValue", humidity === null ? "-- %" : fmt(humidity, 1) + " %");
+  put("pwmValue", pwm === null ? "-- / 255" : Math.round(pwm) + " / 255");
+  put("targetValue", target === null ? "-- / 255" : Math.round(target) + " / 255");
+
+  put("pwmPercent", pwm === null
+    ? "Belum tersedia"
+    : fmt(pwm / 255 * 100, 1) + "% dari skala 0–255"
+  );
+
+  setBar("humidityBar", humidity, 100);
+  setBar("pwmBar", pwm, 255);
+  setBar("targetBar", target, 255);
+
+  const tempCard = document.getElementById("tempCard");
+  const isProblem = temp === null || tempCode === 0 ||
+    tempCode === 2 || tempCode === 3 || sensor === 0;
+
+  tempCard.classList.toggle("abnormal", isProblem);
+
+  setPill("tempPill",
+    tempCode === null ? "● Status belum tersedia"
+      : "● " + statusName(tempCode),
+    isProblem ? "bad" : tempCode === 1 ? "" : "warn"
+  );
+
+  setPill("statusPill",
+    tempCode === null ? "● Status belum tersedia"
+      : "● " + statusName(tempCode),
+    isProblem ? "bad" : tempCode === 1 ? "" : "warn"
+  );
+
+  put("statusExplanation",
+    tempCode === 0 ? "Suhu berada di bawah rentang target."
+    : tempCode === 1 ? "ESP32 melaporkan suhu berada pada status target."
+    : tempCode === 2 ? "Suhu berada di atas rentang target."
+    : tempCode === 3 ? "Periksa sensor dan sambungan kabel."
+    : "Status suhu belum tersedia atau tidak dikenali."
+  );
+
+  if (heater === 1) {
+    setPill("heaterPill", "● Pemanas diizinkan", "");
+    put("heaterExplanation",
+      "Program mengizinkan pemanas bekerja. PWM aktual menunjukkan nilai kendali yang diterapkan."
+    );
+  } else if (heater === 0) {
+    setPill("heaterPill", "● Pemanas tidak diizinkan", "warn");
+    put("heaterExplanation", "Program sedang melarang pemanas bekerja.");
+  } else {
+    setPill("heaterPill", "● Belum diketahui", "warn");
+    put("heaterExplanation", "Data status pemanas belum tersedia.");
+  }
+
+  if (sensor === 1) {
+    setPill("sensorPill", "● Sensor normal", "");
+    put("sensorExplanation", "ESP32 melaporkan pembacaan sensor normal.");
+  } else if (sensor === 0) {
+    setPill("sensorPill", "● Sensor error", "bad");
+    put("sensorExplanation", "Periksa sensor dan sambungan kabel.");
+  } else {
+    setPill("sensorPill", "● Belum diketahui", "warn");
+    put("sensorExplanation", "Data status sensor belum tersedia.");
+  }
+
+  put("sensorTime", formatTime(latest.created_at));
+
+  tempHistory = feeds.map(f => ({
+    value: getNumber(f.field1),
+    time: formatTime(f.created_at)
+  }));
+
+  humidityHistory = feeds.map(f => ({
+    value: getNumber(f.field2),
+    time: formatTime(f.created_at)
+  }));
+
+  updateCharts();
+
+  const updatedAt = latest.created_at
+    ? formatTime(latest.created_at, true)
+    : "--";
+
+  updateConnection(
+    true,
+    isProblem ? "Data diterima · Kondisi perlu diperiksa"
+      : "Data berhasil diperbarui",
+    "Waktu data terakhir: " + updatedAt
   );
 }
 
-async function loadData() {
+async function loadData(manual = false) {
   if (loading) return;
-
   loading = true;
 
   const btn = document.getElementById("refreshBtn");
   btn.disabled = true;
   btn.textContent = "Memuat...";
 
-  document.getElementById("errorBox").style.display = "none";
-
   try {
-    const response = await fetch(API_URL, {
+    // Parameter unik mencegah browser menggunakan respons cache lama.
+    const url = `${API_URL}&_=${Date.now()}`;
+
+    const response = await fetch(url, {
+      method: "GET",
       cache: "no-store"
     });
 
     if (!response.ok) {
-      throw new Error(
-        "Permintaan data gagal (HTTP " + response.status + ")."
-      );
+      throw new Error("HTTP " + response.status);
     }
 
     const result = await response.json();
 
-    if (!result.feeds || !result.feeds.length) {
-      throw new Error("Channel belum memiliki data pengukuran.");
+    if (!result.feeds || result.feeds.length === 0) {
+      throw new Error("Belum ada data di ThingSpeak.");
     }
 
-    const feeds = result.feeds;
-    const latest = feeds[feeds.length - 1];
+    const latest = result.feeds[result.feeds.length - 1];
 
-    tempHistory = feeds.map(f => ({
-      value: getNumber(f.field1),
-      time: formatTime(f.created_at)
-    }));
+    updateDashboard(latest, result.feeds);
 
-    humidityHistory = feeds.map(f => ({
-      value: getNumber(f.field2),
-      time: formatTime(f.created_at)
-    }));
-
-    const temp = getNumber(latest.field1);
-    const humidity = getNumber(latest.field2);
-    const pwm = getNumber(latest.field3);
-    const target = getNumber(latest.field4);
-    const tempCode = getNumber(latest.field5);
-    const heater = getNumber(latest.field6);
-    const sensor = getNumber(latest.field7);
-
-    put(
-      "tempValue",
-      temp === null ? "-- °C" : fmt(temp, 2) + " °C"
-    );
-
-    put(
-      "humidityValue",
-      humidity === null ? "-- %" : fmt(humidity, 1) + " %"
-    );
-
-    put(
-      "pwmValue",
-      pwm === null ? "-- / 255" : Math.round(pwm) + " / 255"
-    );
-
-    put(
-      "targetValue",
-      target === null ? "-- / 255" : Math.round(target) + " / 255"
-    );
-
-    put(
-      "pwmPercent",
-      pwm === null
-        ? "Belum tersedia"
-        : fmt(pwm / 255 * 100, 1) + "% dari skala keluaran 0–255"
-    );
-
-    setBar("humidityBar", humidity, 100);
-    setBar("pwmBar", pwm, 255);
-    setBar("targetBar", target, 255);
-
-    const tempCard = document.getElementById("tempCard");
-
-    if (tempCode === null) {
-      setPill("tempPill", "● Status belum tersedia", "warn");
-      tempCard.classList.remove("abnormal");
-    } else if (tempCode === 3) {
-      setPill("tempPill", "● Sensor bermasalah", "bad");
-      tempCard.classList.add("abnormal");
-    } else if (tempCode === 0 || tempCode === 2) {
-      setPill("tempPill", "● " + statusName(tempCode), "bad");
-      tempCard.classList.add("abnormal");
-    } else if (tempCode === 1) {
-      setPill("tempPill", "● " + statusName(tempCode), "");
-      tempCard.classList.remove("abnormal");
-    } else {
-      setPill("tempPill", "● " + statusName(tempCode), "warn");
-    }
-
-    setPill(
-      "statusPill",
-      tempCode === null
-        ? "● Status belum tersedia"
-        : "● " + statusName(tempCode),
-      tempCode === 0 || tempCode === 2 || tempCode === 3
-        ? "bad"
-        : tempCode === 1
-          ? ""
-          : "warn"
-    );
-
-    put(
-      "statusExplanation",
-      tempCode === 0
-        ? "Suhu berada di bawah rentang target."
-        : tempCode === 1
-          ? "ESP32 melaporkan suhu berada pada status target."
-          : tempCode === 2
-            ? "Suhu berada di atas rentang target."
-            : tempCode === 3
-              ? "Periksa sensor dan sambungan kabel."
-              : "Kode status suhu belum tersedia atau tidak dikenali."
-    );
-
-    if (heater === 1) {
-      setPill("heaterPill", "● Pemanas diizinkan", "");
-      put(
-        "heaterExplanation",
-        "Program mengizinkan pemanas bekerja; PWM aktual menunjukkan daya kendali yang sedang diterapkan."
-      );
-    } else if (heater === 0) {
-      setPill("heaterPill", "● Pemanas tidak diizinkan", "warn");
-      put(
-        "heaterExplanation",
-        "Kontrol ESP32 sedang melarang pemanas bekerja."
-      );
-    } else {
-      setPill("heaterPill", "● Belum diketahui", "warn");
-      put(
-        "heaterExplanation",
-        "Data status pemanas belum tersedia."
-      );
-    }
-
-    if (sensor === 1) {
-      setPill("sensorPill", "● Sensor normal", "");
-      put(
-        "sensorExplanation",
-        "ESP32 melaporkan pembacaan sensor normal."
-      );
-    } else if (sensor === 0) {
-      setPill("sensorPill", "● Sensor error", "bad");
-      put(
-        "sensorExplanation",
-        "Periksa sensor dan koneksi kabelnya."
-      );
-    } else {
-      setPill("sensorPill", "● Belum diketahui", "warn");
-      put(
-        "sensorExplanation",
-        "Data status sensor belum tersedia."
-      );
-    }
-
-    put("sensorTime", formatTime(latest.created_at));
-
-    const isProblem =
-      tempCode === 0 ||
-      tempCode === 2 ||
-      tempCode === 3 ||
-      sensor === 0;
-
-    document.getElementById("connectionDot").className =
-      "dot " + (isProblem ? "bad" : "ok");
-
-    put(
-      "connectionTitle",
-      isProblem
-        ? "Data diterima · Kondisi perlu diperiksa"
-        : "Data berhasil diterima"
-    );
-
-    put(
-      "connectionDesc",
-      "Data terakhir dari ThingSpeak: " +
-      (latest.created_at
-        ? formatTime(latest.created_at, true)
-        : "--")
-    );
-
-    updateCharts();
+    document.getElementById("errorBox").style.display = "none";
 
   } catch (err) {
-    document.getElementById("connectionDot").className = "dot bad";
-
-    put("connectionTitle", "Data belum berhasil dimuat");
-
-    put(
-      "connectionDesc",
-      "Periksa koneksi internet dan pengaturan channel publik."
+    updateConnection(
+      false,
+      "Gagal mengambil data",
+      "Periksa koneksi internet atau akses channel ThingSpeak."
     );
 
     const box = document.getElementById("errorBox");
-
     box.textContent =
       "Keterangan: " + err.message +
-      " Pastikan data sudah masuk ke ThingSpeak dan channel dapat dibaca secara publik.";
-
+      ". Pastikan channel memiliki data dan dapat dibaca secara publik.";
     box.style.display = "block";
 
   } finally {
@@ -999,11 +619,24 @@ function updateClock() {
   put("clock", new Date().toLocaleTimeString("id-ID"));
 }
 
+function startAutoRefresh() {
+  if (timerId !== null) clearInterval(timerId);
+
+  // Coba mengambil data baru setiap 5 detik.
+  timerId = setInterval(() => {
+    if (!document.hidden) loadData();
+  }, POLLING_INTERVAL);
+}
+
 updateClock();
 setInterval(updateClock, 1000);
 
 loadData();
-setInterval(loadData, 20000);
+startAutoRefresh();
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) loadData();
+});
 
 window.addEventListener("resize", updateCharts);
 </script>
